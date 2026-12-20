@@ -117,7 +117,8 @@ Aplikasi Windows yang menjadi "versi aplikasi" dari web UI modem di http://192.1
 - [x] Aplikasi v1 dibangun dan berjalan
 - [x] User mengisi password admin modem di Pengaturan (login berhasil)
 - [x] v2: USSD, ekspor Excel/CSV, ikon taskbar — diuji via API & screenshot
-- [ ] SMS percobaan: menunggu nomor tujuan dari user
+- [x] SMS percobaan terkirim dan diterima di HP pemilik (2026-12-20). Bug: nomor 12 digit
+  terbaca sebagai hex UCS-2 (huruf Mandarin) → diperbaiki dengan decode_number.
 - [x] Konvensi Si Latat diterapkan (installer Tauri NSIS/MSI/portable, pembaruan otomatis
   bertanda tangan, dialog Tentang ⓘ). Kunci dibuat pemilik 2026-12-19; pubkey di tauri.conf.json.
 - [x] 2026-12-20: build lokal 0.1.0 (tanpa tanda tangan) dan dipasang per-user di %LOCALAPPDATA%\Modem Suite.
@@ -125,6 +126,9 @@ Aplikasi Windows yang menjadi "versi aplikasi" dari web UI modem di http://192.1
   Shortcut dev (Desktop & Startup) dihapus; autostart = HKCU Run "Modem Suite" → `"...\Modem Suite.exe" --service`.
   Catatan: saat dipasang, modem hanya menyimpan 1 SMS masuk (sebelumnya 38); penyebab tidak diketahui,
   tidak ada perintah hapus di log aplikasi.
-- [ ] Repo GitHub publik + commit + rilis: menunggu persetujuan pemilik
+- [x] 2026-12-20: repo publik github.com/faridmaruf-hub/modem-suite dibuat & di-push (disetujui pemilik).
+  Catatan: `gh` kadang kehabisan memori di komputer ini (RAM 6 GB); ulangi bila push gagal.
+- [ ] Rilis v0.1.0 bertanda tangan: pemilik menjalankan `npm.cmd run rilis` di folder desktop
+  (dengan TAURI_SIGNING_PRIVATE_KEY + _PASSWORD), lalu `npm.cmd run rilis -- --terbitkan`
 - [ ] Uji kirim SMS, tambah/hapus kontak, panggilan masuk sungguhan, tombol Tolak
 - [x] Autostart dev lama (shortcut Startup) sudah diganti autostart aplikasi terpasang (lihat di atas).
