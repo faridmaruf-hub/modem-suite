@@ -1,0 +1,18 @@
+{
+  "name": "modem-suite-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pembungkus desktop (Tauri) untuk Modem Suite",
+  "scripts": {
+    "siapkan": "node scripts/siapkan-sumber.mjs",
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:lokal": "tauri build --config src-tauri/tanpa-tanda-tangan.json",
+    "build:portable": "node scripts/build-portable.mjs",
+    "rilis": "node scripts/rilis.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.4"
+  }
+}

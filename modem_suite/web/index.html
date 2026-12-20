@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Modem Suite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="ikon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="devicebar">
+  <div class="device">
+    <svg class="device-icon" viewBox="0 0 40 56" aria-hidden="true"><rect x="2" y="2" width="36" height="52" rx="7" fill="url(#g)" stroke="#0d3f6b" stroke-width="2"/><rect x="7" y="8" width="26" height="30" rx="2" fill="#dff1ff"/><circle cx="20" cy="46" r="3.5" fill="#dff1ff"/><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8fd4"/><stop offset="1" stop-color="#16528a"/></linearGradient></defs></svg>
+    <div>
+      <div class="device-name">Modem 4G <span id="operator">…</span></div>
+      <div class="device-sub"><span id="conn-dot" class="dot"></span><span id="conn-text">Menghubungkan…</span></div>
+    </div>
+  </div>
+  <div class="device-stats">
+    <div class="stat"><div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i></div><span id="nettype">–</span></div>
+    <div class="stat"><span class="stat-num" id="hdr-unread">0</span><span>SMS belum dibaca</span></div>
+    <div class="stat"><span class="stat-num" id="hdr-missed">0</span><span>Tak terjawab</span></div>
+    <button id="btn-tentang" class="btn-tentang" title="Tentang Modem Suite" aria-label="Tentang Modem Suite">
+      <span id="pb-titik" class="pb-titik" hidden></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <button class="nav active" data-view="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Beranda</span></button>
+    <button class="nav" data-view="messages"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg><span>Pesan</span><b class="badge" id="nav-unread"></b></button>
+    <button class="nav" data-view="contacts"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><span>Kontak</span></button>
+    <button class="nav" data-view="calls"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Panggilan</span><b class="badge" id="nav-missed"></b></button>
+    <button class="nav" data-view="ussd"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3 2v2h2V8zm4 0v2h8V8zm-4 4v2h2v-2zm4 0v2h8v-2zm-4 4v2h2v-2zm4 0v2h5v-2z"/></svg><span>Pulsa &amp; Kuota</span></button>
+    <button class="nav" data-view="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3h-4l-.4 2.9a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1L11 21h4l.4-2.9a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span>Pengaturan</span></button>
+  </nav>
+
+  <main>
+    <div class="banner hidden" id="error-banner"></div>
+
+    <!-- BERANDA -->
+    <section class="view active" id="view-home">
+      <h1>Selamat datang</h1>
+      <p class="muted">Pesan, kontak, dan panggilan dari kartu SIM di modem Anda, langsung dari komputer.</p>
+      <div class="tiles">
+        <button class="tile" data-go="messages"><svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg><div><b id="tile-unread">0</b><span>SMS belum dibaca</span></div></button>
+        <button class="tile" data-go="calls"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><div><b id="tile-missed">0</b><span>Panggilan tak terjawab</span></div></button>
+        <button class="tile" data-go="contacts"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><div><b id="tile-contacts">–</b><span>Kontak</span></div></button>
+        <button class="tile" id="tile-compose"><svg viewBox="0 0 24 24"><path d="M3 17.2V21h3.8L17.8 10 14 6.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.8 1.8 3.8 3.8z"/></svg><div><b>Tulis</b><span>SMS baru</span></div></button>
+      </div>
+      <h2>Aktivitas terbaru</h2>
+      <ul class="activity" id="activity"><li class="muted">Belum ada aktivitas sejak aplikasi dibuka.</li></ul>
+    </section>
+
+    <!-- PESAN -->
+    <section class="view" id="view-messages">
+      <div class="split">
+        <div class="list-pane">
+          <div class="toolbar">
+            <input type="search" id="conv-search" placeholder="Cari pesan…">
+            <button class="primary" id="btn-new-sms" title="SMS baru">+ Baru</button>
+          </div>
+          <ul class="conv-list" id="conv-list"></ul>
+        </div>
+        <div class="detail-pane" id="conv-pane">
+          <div class="empty">Pilih percakapan atau tulis SMS baru.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="view" id="view-contacts">
+      <div class="split">
+        <div class="list-pane">
+          <div class="toolbar">
+            <input type="search" id="contact-search" placeholder="Cari kontak…">
+            <button class="primary" id="btn-new-contact">+ Baru</button>
+          </div>
+          <ul class="contact-list" id="contact-list"></ul>
+          <div class="list-foot muted" id="contact-cap"></div>
+        </div>
+        <div class="detail-pane" id="contact-pane"><div class="empty">Pilih kontak.</div></div>
+      </div>
+    </section>
+
+    <!-- PANGGILAN -->
+    <section class="view" id="view-calls">
+      <div class="toolbar wide">
+        <div class="seg" id="call-filter">
+          <button class="on" data-f="all">Semua</button><button data-f="tak terjawab">Tak terjawab</button><button data-f="masuk">Masuk</button><button data-f="keluar">Keluar</button>
+        </div>
+        <span class="grow"></span>
+        <a class="btn ghost" href="/api/export/calls.csv">Ekspor CSV</a>
+        <button id="btn-clear-calls" class="ghost">Hapus riwayat</button>
+      </div>
+      <p class="muted small">Riwayat dicatat oleh aplikasi ini selama berjalan. Modem sendiri tidak menyimpan riwayat panggilan.</p>
+      <table class="calls"><thead><tr><th></th><th>Kontak / nomor</th><th>Status</th><th>Waktu</th><th>Durasi</th><th></th></tr></thead><tbody id="call-rows"></tbody></table>
+    </section>
+
+    <!-- PULSA & KUOTA (USSD) -->
+    <section class="view" id="view-ussd">
+      <h1>Pulsa &amp; Kuota</h1>
+      <p class="muted">Kirim kode USSD ke operator, seperti menekan kode bintang-pagar di ponsel.</p>
+      <div class="card ussd-card">
+        <div class="quick" id="ussd-quick">
+          <button class="ghost" data-code="*808#">Cek pulsa <small>*808#</small></button>
+          <button class="ghost" data-code="*123#">Menu XL <small>*123#</small></button>
+        </div>
+        <form id="ussd-form" class="row"><input id="ussd-code" class="grow" placeholder="Kode USSD, mis. *808#" inputmode="tel"><button class="primary">Kirim</button></form>
+        <div id="ussd-result" class="ussd-screen hidden"></div>
+        <form id="ussd-reply-form" class="row hidden"><input id="ussd-reply" class="grow" placeholder="Ketik nomor pilihan menu…" maxlength="40"><button class="primary">Balas</button><button type="button" class="ghost" id="ussd-cancel">Selesai</button></form>
+        <p class="muted small">Biasanya butuh 3–15 detik. Selama menunggu, pengecekan panggilan berhenti sejenak.</p>
+      </div>
+    </section>
+
+    <!-- PENGATURAN -->
+    <section class="view" id="view-settings">
+      <h1>Pengaturan</h1>
+      <form id="settings-form" class="card form">
+        <h2>Koneksi modem</h2>
+        <label>Alamat modem<input name="host" required></label>
+        <label>Nama pengguna<input name="username" required autocomplete="username"></label>
+        <label>Password <span class="muted small" id="pw-state"></span><input name="password" type="password" autocomplete="current-password" placeholder="Biarkan kosong bila tidak diubah"></label>
+        <p class="muted small">Password tidak disimpan apa adanya. Yang disimpan hanya bentuk sandinya, yang dipakai modem untuk login.</p>
+        <h2>Pemantauan</h2>
+        <label>Cek panggilan setiap (detik)<input name="call_poll_seconds" type="number" min="1" step="0.5"></label>
+        <label>Cek SMS baru setiap (detik)<input name="sms_poll_seconds" type="number" min="2" step="1"></label>
+        <label class="check"><input name="notify" type="checkbox"> Tampilkan notifikasi Windows</label>
+        <label class="check"><input name="autostart" type="checkbox"> Nyalakan pemantauan otomatis saat Windows dinyalakan</label>
+        <div class="row"><button class="primary" type="submit">Simpan</button><button type="button" class="ghost" id="btn-test-notify">Uji notifikasi</button></div>
+      </form>
+      <div class="card">
+        <h2>Ekspor data</h2>
+        <p class="muted small">Simpan SMS, riwayat panggilan, dan kontak ke file. File masuk ke folder Unduhan.</p>
+        <div class="row wrap">
+          <a class="btn primary" href="/api/export/all.xlsx">Excel (semua data)</a>
+          <a class="btn ghost" href="/api/export/sms.csv">SMS (CSV)</a>
+          <a class="btn ghost" href="/api/export/calls.csv">Panggilan (CSV)</a>
+          <a class="btn ghost" href="/api/export/contacts.csv">Kontak (CSV)</a>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Konsol perintah AT <span class="muted small">(lanjutan)</span></h2>
+        <form id="at-form" class="row"><input id="at-cmd" value="AT+CSQ" class="grow"><button class="primary">Kirim</button></form>
+        <pre id="at-out" class="console"></pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="tentang" class="tentang" aria-labelledby="tentang-judul" tabindex="-1">
+  <div class="tentang-kepala">
+    <img src="ikon.png" alt="" width="32" height="32">
+    <h2 id="tentang-judul">Tentang Modem Suite</h2>
+    <button id="tentang-tutup" class="tentang-tutup" title="Tutup" aria-label="Tutup">
+      <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+    </button>
+  </div>
+  <div class="tentang-isi">
+    <p class="tentang-versi">Modem Suite · Versi <span id="tentang-versi">…</span></p>
+    <p>Pesan, kontak, panggilan, dan pulsa dari kartu SIM di modem 4G, langsung dari komputer,
+      seperti PC suite ponsel zaman dulu. Modem Suite membaca dan mengirim SMS, mengelola kontak,
+      memberi tahu saat ada panggilan masuk, mencatat riwayat panggilan, dan mengecek pulsa lewat
+      kode USSD. Semua berjalan di komputer ini: data tidak dikirim ke mana pun selain modem.</p>
+    <h3>Dirancang dan dibuat oleh</h3>
+    <p><b>Farid Ma'ruf</b><br>
+      <a href="https://faridmaruf.com" target="_blank" rel="noopener">faridmaruf.com</a> ·
+      <a href="https://github.com/faridmaruf-hub" target="_blank" rel="noopener">github.com/faridmaruf-hub</a></p>
+    <h3>Untuk</h3>
+    <p>Universitas Muhammadiyah Banjarmasin<br>
+      <a href="https://umbjm.ac.id" target="_blank" rel="noopener">umbjm.ac.id</a></p>
+    <h3>Hak</h3>
+    <p>© 2026 Farid Ma'ruf. Kode sumber terbuka dengan
+      <a href="https://github.com/faridmaruf-hub/modem-suite" target="_blank" rel="noopener">lisensi MIT</a>.</p>
+    <h3>Pembaruan</h3>
+    <p id="pb-status">Modem Suite memeriksa versi baru setiap kali dibuka.</p>
+    <pre id="pb-catatan" class="pb-catatan" hidden></pre>
+    <p class="pb-aksi">
+      <button id="btn-cek-pb" class="ghost">Periksa pembaruan</button>
+      <a id="btn-perbarui" class="btn primary" hidden>Perbarui sekarang</a>
+    </p>
+    <p class="tentang-teknik">Dibuat dengan Python, Tauri, pystray, dan openpyxl</p>
+  </div>
+</dialog>
+
+<!-- Panggilan masuk -->
+<div class="callbar hidden" id="callbar">
+  <div class="ring"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+  <div class="grow"><div class="callbar-title" id="callbar-title">Panggilan masuk</div><div id="callbar-who"></div></div>
+  <button class="ghost light" id="btn-call-sms">Balas SMS</button>
+  <button class="danger" id="btn-hangup">Tolak</button>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

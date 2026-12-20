@@ -1,0 +1,64 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Modem Suite",
+  "mainBinaryName": "Modem Suite",
+  "version": "0.1.0",
+  "identifier": "com.faridmaruf.modemsuite",
+  "build": {
+    "frontendDist": "../ui",
+    "beforeDevCommand": "node scripts/siapkan-sumber.mjs",
+    "beforeBuildCommand": "node scripts/siapkan-sumber.mjs"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "publisher": "Farid Ma'ruf",
+    "copyright": "© 2026 Farid Ma'ruf (faridmaruf.com)",
+    "shortDescription": "Modem Suite: SMS, kontak, panggilan, dan pulsa dari modem 4G",
+    "longDescription": "Modem Suite membaca dan mengirim SMS, mengelola kontak, memberi tahu panggilan masuk, mencatat riwayat panggilan, dan mengecek pulsa lewat USSD dari kartu SIM di modem 4G, langsung dari komputer. Dibuat oleh Farid Ma'ruf, faridmaruf.com, github.com/faridmaruf-hub.",
+    "resources": [
+      "resources/"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "languages": [
+          "English"
+        ],
+        "installerHooks": "./windows/hooks.nsh"
+      },
+      "wix": {
+        "language": "en-US"
+      }
+    },
+    "homepage": "https://faridmaruf.com",
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEJBQUNENDc5QkI1MTkxQjAKUldTd2tWRzdlZFNzdW80eVBaNGdzR250RklVeTRvRFU2Ykg0MWFNOVBVVVBSNVJRL1IzLzY1Yk4K",
+      "endpoints": [
+        "https://github.com/faridmaruf-hub/modem-suite/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

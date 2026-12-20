@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modem Suite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="kartu">
+  <header>
+    <img src="ikon.png" alt="" width="56" height="56">
+    <div>
+      <h1>Modem Suite</h1>
+      <p class="sub">SMS, kontak, panggilan, dan pulsa dari modem 4G <span id="versi" class="redup"></span></p>
+      <p class="sub redup">Berjalan di komputer ini saja.</p>
+    </div>
+  </header>
+
+  <!-- memeriksa / menyalakan -->
+  <section id="v-tunggu" class="tengah">
+    <div class="putar"></div>
+    <p id="tunggu-teks">Memeriksa komponen…</p>
+  </section>
+
+  <!-- versi baru tersedia -->
+  <section id="v-pembaruan" hidden>
+    <div class="peringatan ok">
+      <b id="pb-judul">Versi baru tersedia</b>
+      <span id="pb-sekarang"></span>
+      Pengaturan, riwayat panggilan, dan data lain tidak tersentuh.
+    </div>
+    <pre id="pb-catatan" class="catatan" hidden></pre>
+    <p id="pb-portable" class="redup" hidden>Ini versi portable: unduh versi barunya dari halaman rilis,
+      lalu ganti folder aplikasi ini.</p>
+    <div id="pb-kemajuan" hidden>
+      <div class="langkah"><span id="pb-langkah">Mengunduh pembaruan…</span><span id="pb-persen" class="redup"></span></div>
+      <div class="bar"><div id="pb-bar"></div></div>
+    </div>
+    <div id="pb-hasil" class="peringatan bahaya" hidden></div>
+    <div class="aksi">
+      <button id="btn-perbarui" class="utama">Perbarui sekarang</button>
+      <button id="btn-unduh" class="utama" hidden>Buka halaman unduhan</button>
+      <button id="btn-nanti">Nanti saja, buka Modem Suite</button>
+    </div>
+  </section>
+
+  <!-- server berhenti -->
+  <section id="v-berhenti" hidden>
+    <div class="peringatan bahaya">
+      <b>Pemantauan Modem Suite berhenti.</b>
+      Mungkin dihentikan dari ikon taskbar ("Keluar"), atau berhenti karena masalah.
+      Pengaturan dan riwayat panggilan tetap aman.
+    </div>
+    <pre id="berhenti-log" class="log"></pre>
+    <div class="aksi"><button id="btn-nyalakan" class="utama">Nyalakan lagi</button></div>
+  </section>
+
+  <!-- daftar komponen -->
+  <section id="v-komponen" hidden>
+    <div id="peringatan" class="peringatan">
+      <b>⚠ Beberapa komponen belum terpasang.</b>
+      Modem Suite memerlukannya untuk berjalan. Pemasangan hanya sekali, membutuhkan internet
+      (±50 MB unduhan) dan sekitar satu menit.
+    </div>
+    <div id="peringatan-uv" class="peringatan bahaya" hidden>
+      Pemasang <code>uv</code> tidak ditemukan di dalam aplikasi. Unduh ulang Modem Suite,
+      atau pasang uv secara manual dari <a href="https://docs.astral.sh/uv/" target="_blank">docs.astral.sh/uv</a>.
+    </div>
+
+    <ul id="daftar" class="daftar"></ul>
+
+    <div id="kemajuan" hidden>
+      <div class="langkah"><span id="langkah-judul">Menyiapkan…</span><span id="langkah-ke" class="redup"></span></div>
+      <div class="bar"><div id="bar-isi"></div></div>
+      <pre id="log" class="log"></pre>
+    </div>
+
+    <div id="hasil" class="peringatan" hidden></div>
+
+    <div class="aksi">
+      <button id="btn-pasang" class="utama">Pasang sekarang</button>
+      <button id="btn-cek">Periksa ulang</button>
+    </div>
+
+    <details>
+      <summary>Pasang manual (lewat Command Prompt)</summary>
+      <p class="redup">Jika pemasangan otomatis gagal (mis. diblokir antivirus atau proxy kantor),
+        jalankan perintah ini satu per satu, lalu klik <b>Periksa ulang</b>.</p>
+      <pre id="manual" class="log"></pre>
+      <button id="btn-salin" class="kecil">Salin perintah</button>
+    </details>
+  </section>
+
+  <footer>
+    <span>Pengaturan, riwayat & log: <a href="#" id="f-data" class="jalur"></a></span>
+    <span class="kredit">© Farid Ma'ruf</span>
+  </footer>
+</main>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Data pengguna (privat: konfigurasi modem, riwayat panggilan, log)
+data/
+
+# Salinan web UI modem dari vendor (hanya referensi lokal, bukan milik proyek ini)
+reference/
+
+# Lingkungan & editor
+.env
+.vscode/
+.idea/
+Thumbs.db
+.claude/settings.local.json
