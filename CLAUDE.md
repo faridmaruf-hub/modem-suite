@@ -106,6 +106,7 @@ Aplikasi Windows yang menjadi "versi aplikasi" dari web UI modem di http://192.1
 - Balasan otomatis SMS untuk panggilan tak terjawab: DITOLAK pemilik untuk sekarang.
 
 ## Pelajaran teknis
+- Windows + HTTPServer: SO_REUSEADDR membiarkan dua server bind ke port yang sama (dua ikon tray). Server memakai `ServerTunggal` (SO_EXCLUSIVEADDRUSE); instance kedua keluar.
 - Build Tauri: set `CARGO_TARGET_DIR=%USERPROFILE%\.cargo-build\modem-suite` (folder proyek read-only → autocfg gagal) dan `CARGO_BUILD_JOBS=2` (RAM 6 GB). Lihat docs/APLIKASI-DESKTOP.md.
 - PowerShell di komputer ini memblokir `.ps1` (`npx.ps1`): pakai `npx.cmd` / `npm.cmd`.
 - Chrome extension tidak terhubung; uji UI dengan Edge headless `--screenshot`.
@@ -130,5 +131,6 @@ Aplikasi Windows yang menjadi "versi aplikasi" dari web UI modem di http://192.1
   Catatan: `gh` kadang kehabisan memori di komputer ini (RAM 6 GB); ulangi bila push gagal.
 - [x] Rilis v0.1.0 dan v0.1.1 terbit di GitHub (2026-12-20). Alur: pemilik `npm.cmd run rilis` di desktop/
   (dengan kunci), Claude `node scripts/rilis.mjs --terbitkan` (ulangi bila gh kehabisan memori).
+- [x] Pembaruan otomatis teruji: komputer ini diperbarui 0.1.0 → 0.1.1 lewat tombol Perbarui (2026-12-20).
 - [ ] Uji kirim SMS, tambah/hapus kontak, panggilan masuk sungguhan, tombol Tolak
 - [x] Autostart dev lama (shortcut Startup) sudah diganti autostart aplikasi terpasang (lihat di atas).
