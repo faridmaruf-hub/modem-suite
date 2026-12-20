@@ -12,6 +12,14 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 if (!process.env.CARGO_TARGET_DIR && process.env.USERPROFILE)
   process.env.CARGO_TARGET_DIR = path.join(process.env.USERPROFILE, ".cargo-build", "modem-suite");
 process.env.CARGO_BUILD_JOBS ||= "2";
+// Jendela PowerShell yang dibuka sebelum Rust terpasang belum punya ~/.cargo/bin di PATH.
+{
+  const cargoBin = path.join(process.env.USERPROFILE || process.env.HOME || "", ".cargo", "bin");
+  const sep = process.platform === "win32" ? ";" : ":";
+  const kunciPath = Object.keys(process.env).find((k) => k.toUpperCase() === "PATH") || "PATH";
+  if (!(process.env[kunciPath] || "").toLowerCase().includes(cargoBin.toLowerCase()))
+    process.env[kunciPath] = cargoBin + sep + (process.env[kunciPath] || "");
+}
 const conf = JSON.parse(readFileSync(path.join(root, "src-tauri/tauri.conf.json"), "utf8"));
 const name = conf.productName;
 const version = conf.version;
