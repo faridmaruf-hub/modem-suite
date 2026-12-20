@@ -128,7 +128,7 @@ Aplikasi Windows yang menjadi "versi aplikasi" dari web UI modem di http://192.1
   tidak ada perintah hapus di log aplikasi.
 - [x] 2026-12-20: repo publik github.com/faridmaruf-hub/modem-suite dibuat & di-push (disetujui pemilik).
   Catatan: `gh` kadang kehabisan memori di komputer ini (RAM 6 GB); ulangi bila push gagal.
-- [ ] Rilis v0.1.0 bertanda tangan: pemilik menjalankan `npm.cmd run rilis` di folder desktop
-  (dengan TAURI_SIGNING_PRIVATE_KEY + _PASSWORD), lalu `npm.cmd run rilis -- --terbitkan`
+- [x] Rilis v0.1.0 dan v0.1.1 terbit di GitHub (2026-12-20). Alur: pemilik `npm.cmd run rilis` di desktop/
+  (dengan kunci), Claude `node scripts/rilis.mjs --terbitkan` (ulangi bila gh kehabisan memori).
 - [ ] Uji kirim SMS, tambah/hapus kontak, panggilan masuk sungguhan, tombol Tolak
 - [x] Autostart dev lama (shortcut Startup) sudah diganti autostart aplikasi terpasang (lihat di atas).
