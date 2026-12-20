@@ -41,9 +41,19 @@ writeFileSync(path.join(outDir, "resources", "PORTABLE"), "");
 console.log(`\nPortable siap:\n  ${outDir}`);
 
 const zip = `${outDir}.zip`;
-rmSync(zip, { force: true });
-// Jalur lewat variabel lingkungan: tanda petik di jalur merusak string PowerShell.
-execFileSync("powershell", ["-NoProfile", "-Command",
-  "Compress-Archive -Path (Join-Path $env:MS_SRC '*') -DestinationPath $env:MS_ZIP -Force"],
-  { stdio: "inherit", env: { ...process.env, MS_SRC: outDir, MS_ZIP: zip } });
+// tar.exe bawaan Windows (bsdtar) membuka berkas dengan berbagi baca, jadi tidak gagal seperti
+// Compress-Archive saat Windows Defender masih memindai uv.exe yang baru disalin. Tetap diulang
+// beberapa kali, dan zip yang tidak terbentuk dianggap gagal.
+let galat;
+for (let coba = 1; coba <= 5; coba++) {
+  rmSync(zip, { force: true });
+  try {
+    execFileSync("tar", ["-a", "-c", "-f", zip, "-C", outDir, "."], { stdio: "inherit" });
+    if (existsSync(zip)) { galat = null; break; }
+    galat = new Error("zip tidak terbentuk");
+  } catch (e) { galat = e; }
+  console.log(`zip gagal (percobaan ${coba}/5), menunggu 3 detik...`);
+  execSync(process.platform === "win32" ? "timeout /t 3 /nobreak >nul" : "sleep 3");
+}
+if (galat) throw galat;
 console.log(`Zip:\n  ${zip}`);
