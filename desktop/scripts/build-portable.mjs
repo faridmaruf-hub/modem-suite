@@ -7,6 +7,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+// Folder proyek di C:\Humas bertanda read-only (menurun ke folder baru) sehingga build script
+// autocfg gagal; RAM komputer ini juga kecil. Jadi bawaannya: target di luar proyek, 2 job.
+if (!process.env.CARGO_TARGET_DIR && process.env.USERPROFILE)
+  process.env.CARGO_TARGET_DIR = path.join(process.env.USERPROFILE, ".cargo-build", "modem-suite");
+process.env.CARGO_BUILD_JOBS ||= "2";
 const conf = JSON.parse(readFileSync(path.join(root, "src-tauri/tauri.conf.json"), "utf8"));
 const name = conf.productName;
 const version = conf.version;
