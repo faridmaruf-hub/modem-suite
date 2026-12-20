@@ -62,6 +62,7 @@ struct Lokasi {
   sumber: PathBuf,
   uv: Option<PathBuf>,
   /// %LOCALAPPDATA%\Modem Suite: runtime Python dan data.
+  #[allow(dead_code)]
   data: PathBuf,
   runtime: PathBuf,
   venv: PathBuf,

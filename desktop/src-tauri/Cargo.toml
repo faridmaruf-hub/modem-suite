@@ -1,6 +1,6 @@
 [package]
 name = "modem-suite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Modem Suite: SMS, kontak, panggilan, dan pulsa dari modem 4G; pembungkus desktop"
 authors = ["Farid Ma'ruf <https://faridmaruf.com>"]
 homepage = "https://faridmaruf.com"
