@@ -10,6 +10,7 @@ import mimetypes
 import os
 import sqlite3
 import subprocess
+import socket
 import sys
 import threading
 import time
@@ -722,10 +723,33 @@ WATCHER = Watcher()
 TRAY = Tray()
 
 
+class ServerTunggal(ThreadingHTTPServer):
+    """Port hanya boleh dipakai satu server.
+
+    Bawaan HTTPServer menyalakan SO_REUSEADDR; di Windows itu membuat server kedua tetap
+    berhasil bind ke port yang sama, sehingga muncul dua ikon taskbar dan dua pemantau.
+    """
+    allow_reuse_address = False
+
+    def server_bind(self):
+        if sys.platform == "win32" and hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def serve(port=None):
     global PORT
     PORT = port or PORT
-    httpd = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    try:
+        httpd = ServerTunggal(("127.0.0.1", PORT), Handler)
+    except OSError:
+        log("Port %d sudah dipakai (Modem Suite sudah berjalan); keluar." % PORT)
+        if TRAY.icon:
+            try:
+                TRAY.icon.stop()
+            except Exception:
+                pass
+        sys.exit(0)
     with open(os.path.join(DATA_DIR, "server.pid"), "w") as f:
         f.write(str(os.getpid()))
     WATCHER.start()
